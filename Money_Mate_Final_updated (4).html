@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Mate — AI-Powered Financial Independence Platform for Women</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-active { background-color: #7c3aed; color: #ffffff; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- ==================== 1. USER REGISTRATION / LOGIN ==================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-purple-50 via-white to-emerald-50">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-purple-700 uppercase bg-purple-100 rounded-full mb-2">
+          AI Financial Empowerment
+        </span>
+        <h1 class="text-3xl font-extrabold text-slate-900">MONEY MATE</h1>
+        <p class="text-sm text-slate-500 mt-1">AI-Powered Financial Independence Platform for Women</p>
+      </div>
+
+      <div class="flex gap-2 mb-4">
+        <button type="button" id="show-login" class="flex-1 py-2 rounded-lg bg-purple-600 text-white font-semibold">Login</button>
+        <button type="button" id="show-register" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">Create Account</button>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Email Address</label>
+          <input type="email" id="login-email" placeholder="Enter your registered email" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow transition">
+          Login to Money Mate →
+        </button>
+      </form>
+
+      <form id="register-form" class="space-y-4 hidden">
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Full Name</label>
+          <input type="text" id="register-name" placeholder="Enter your full name" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Email Address</label>
+          <input type="email" id="register-email" placeholder="Create your email login" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Password</label>
+          <input type="password" id="register-password" minlength="6" placeholder="Create a password (at least 6 characters)" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow transition">
+          Create Account →
+        </button>
+      </form>
+      <p id="auth-message" class="text-sm text-center text-rose-600 mt-3" role="status"></p>
+      <p class="text-xs text-center text-slate-400 mt-4">
+        Create an account to securely save your dashboard to Firebase and access it across devices.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MONEY MATE WEB APPLICATION ==================== -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center text-lg">₹</div>
+          <div>
+            <span class="font-bold text-lg text-slate-900">MONEY MATE</span>
+            <span class="hidden sm:inline text-xs text-slate-500 ml-2">Web Application</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-slate-600">Welcome, <strong id="user-display-name">Priya</strong></span>
+          <button onclick="logout()" class="text-xs px-3 py-1.5 rounded-md border border-slate-300 hover:bg-slate-100">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+      <!-- ==================== 5. PERSONALIZED RESULTS BANNER ==================== -->
+      <section class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Personalized Results Engine</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5" id="personalized-headline">
+              Welcome to Money Mate! Add your first transaction and savings goal to get started.
+            </h2>
+            <p class="text-sm text-slate-600" id="personalized-subtext">
+              Your income, expenses and savings progress will appear here.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-white px-4 py-2 rounded-xl border border-amber-200">
+              <div class="text-xs text-slate-500">Total Income</div>
+              <div class="text-base font-bold text-emerald-600" id="stat-income">₹0</div>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-xl border border-amber-200">
+              <div class="text-xs text-slate-500">Total Expenses</div>
+              <div class="text-base font-bold text-rose-600" id="stat-expense">₹0</div>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-xl border border-amber-200">
+              <div class="text-xs text-slate-500">Net Savings</div>
+              <div class="text-base font-bold text-purple-700" id="stat-balance">₹0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. USER DASHBOARD (6 MODULES NAVIGATION) ==================== -->
+      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+        <button onclick="switchTab('tracker')" id="tab-tracker" class="tab-btn tab-active px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          1. Income & Expense
+        </button>
+        <button onclick="switchTab('savings')" id="tab-savings" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          2. Savings Planner
+        </button>
+        <button onclick="switchTab('learning')" id="tab-learning" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          3. Learning Hub
+        </button>
+        <button onclick="switchTab('opportunities')" id="tab-opportunities" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          4. Income Finder
+        </button>
+        <button onclick="switchTab('ai')" id="tab-ai" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          5. AI Assistant
+        </button>
+        <button onclick="switchTab('scam')" id="tab-scam" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          6. Scam Awareness
+        </button>
+        <button onclick="switchTab('investments')" id="tab-investments" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          7. Investment Guide
+        </button>
+      </nav>
+
+      <!-- ==================== MODULE 1: INCOME & EXPENSE TRACKER ==================== -->
+      <section id="panel-tracker" class="module-panel grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Add Transaction Form -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-slate-900">Log Transaction</h3>
+          <form id="tx-form" class="space-y-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Type</label>
+              <select id="tx-type" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                <option value="income">Income (+)</option>
+                <option value="expense">Expense (-)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Description</label>
+              <input type="text" id="tx-desc" placeholder="e.g., Custom Cake Order / Groceries" required
+                class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Category</label>
+              <select id="tx-category" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                <option value="Business / Side Hustle">Business / Side Hustle</option>
+                <option value="Salary / Freelance">Salary / Freelance</option>
+                <option value="Household & Groceries">Household & Groceries</option>
+                <option value="Utilities & Bills">Utilities & Bills</option>
+                <option value="Inventory / Supplies">Inventory / Supplies</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Amount (₹)</label>
+              <input type="number" id="tx-amount" min="1" placeholder="1500" required
+                class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg text-sm">
+              + Add Entry
+            </button>
+          </form>
+        </div>
+
+        <!-- Spending Summary Chart -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Spending Summary</h3>
+          <div class="relative h-56 w-full flex items-center justify-center">
+            <canvas id="expenseChart"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 text-center mt-2">Real-time category breakdown synced with Backend Database</p>
+        </div>
+
+        <!-- Recent Transactions Ledger -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-lg text-slate-900">Recent Ledger</h3>
+            <span class="text-xs text-slate-400">Delete an incorrect entry</span>
+          </div>
+          <ul id="tx-list" class="divide-y divide-slate-100 max-h-72 overflow-y-auto text-sm"></ul>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 2: SAVINGS GOAL PLANNER ==================== -->
+      <section id="panel-savings" class="module-panel hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-xl text-slate-900" id="goal-title">Your savings goal</h3>
+              <p class="text-sm text-slate-500">Enter your own goal name and target amount below.</p>
+            </div>
+            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full" id="goal-percent-badge">0%</span>
+          </div>
+
+          <div class="w-full bg-slate-200 rounded-full h-5 overflow-hidden">
+            <div id="goal-progress-bar" class="bg-emerald-500 h-5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="flex justify-between text-sm font-medium">
+            <span>Saved: <strong class="text-emerald-600" id="goal-saved-amt">₹0</strong></span>
+            <span>Target: <strong id="goal-target-amt">Not set</strong></span>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <div>
+              <label for="new-goal-title" class="block text-xs font-semibold text-slate-600 mb-1">Savings goal name</label>
+              <input type="text" id="new-goal-title" maxlength="80" placeholder="e.g. Buy a laptop / Emergency fund"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label for="new-goal-target" class="block text-xs font-semibold text-slate-600 mb-1">Target amount (₹)</label>
+              <input type="number" id="new-goal-target" min="1" step="0.01" placeholder="Enter your target amount"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <button type="button" onclick="updateSavingsGoal()" class="w-full px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-semibold hover:bg-slate-800">
+              Save Savings Goal
+            </button>
+            <p id="goal-message" class="text-sm text-slate-500" role="status"></p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <h4 class="font-semibold text-slate-900">Record money actually set aside</h4>
+            <p class="text-xs text-slate-500">Only amounts you record here count toward this goal. Your income minus expenses is shown separately and is not automatically treated as saved cash.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label for="goal-contribution" class="block text-xs font-semibold text-slate-600 mb-1">Amount (₹)</label><input id="goal-contribution" type="number" min="1" step="0.01" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" placeholder="e.g. 1000"></div>
+              <div><label for="goal-contribution-note" class="block text-xs font-semibold text-slate-600 mb-1">Note (optional)</label><input id="goal-contribution-note" maxlength="80" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" placeholder="Monthly transfer"></div>
+            </div>
+            <button type="button" onclick="recordGoalContribution()" class="w-full px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-semibold hover:bg-emerald-700">+ Record savings contribution</button>
+            <p class="text-sm text-slate-600">Recorded contributions: <strong id="goal-contributions-total">₹0</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 3: FINANCIAL LEARNING HUB ==================== -->
+      <section id="panel-learning" class="module-panel hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <span class="text-xs font-bold text-purple-600 uppercase">Module 1 • Budgeting</span>
+          <h4 class="font-bold text-lg mt-1">Budgeting & The 50-30-20 Rule</h4>
+          <p class="text-sm text-slate-600 mt-2 mb-3">Learn how to divide income between needs, wants and savings.</p>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900">
+            <iframe id="lesson-video-1" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/FAGJ0ST-kXs?enablejsapi=1&rel=0" title="Budgeting and the 50-30-20 rule" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p id="lesson-status-1" class="mt-3 text-sm text-amber-700">Watch the video until the end to complete this lesson.</p>
+          <button id="lesson-button-1" type="button" disabled class="mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed">Watch video to unlock completion</button>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <span class="text-xs font-bold text-purple-600 uppercase">Module 2 • Investing</span>
+          <h4 class="font-bold text-lg mt-1">SIPs, Gold Bonds & Safe Investing</h4>
+          <p class="text-sm text-slate-600 mt-2 mb-3">Understand SIPs, compounding and investment risks before investing.</p>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900">
+            <iframe id="lesson-video-2" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/ZXLATRO3Ifw?enablejsapi=1&rel=0" title="How to start SIP in mutual funds" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p id="lesson-status-2" class="mt-3 text-sm text-amber-700">Watch the video until the end to complete this lesson.</p>
+          <button id="lesson-button-2" type="button" disabled class="mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed">Watch video to unlock completion</button>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <span class="text-xs font-bold text-purple-600 uppercase">Module 3 • Business Support</span>
+          <h4 class="font-bold text-lg mt-1">Mudra Loans & Women Entrepreneurs</h4>
+          <p class="text-sm text-slate-600 mt-2 mb-3">Learn how the PM Mudra Yojana supports small businesses and entrepreneurs.</p>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900">
+            <iframe id="lesson-video-3" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/bVh8ATxsAc4?enablejsapi=1&rel=0" title="Pradhan Mantri Mudra Yojana" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p id="lesson-status-3" class="mt-3 text-sm text-amber-700">Watch the video until the end to complete this lesson.</p>
+          <button id="lesson-button-3" type="button" disabled class="mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed">Watch video to unlock completion</button>
+        </div>
+        <p class="md:col-span-2 xl:col-span-3 text-xs text-slate-500">Lesson completion is recorded automatically when the embedded video reaches the end. Videos are hosted on YouTube, so an internet connection is required.</p>
+      </section>
+
+      <!-- ==================== MODULE 4: INCOME OPPORTUNITY FINDER ==================== -->
+      <section id="panel-opportunities" class="module-panel hidden space-y-5">
+        <div class="bg-gradient-to-r from-purple-700 to-indigo-600 text-white p-6 rounded-2xl">
+          <h3 class="text-2xl font-bold">Find Ways to Earn</h3>
+          <p class="mt-2 text-sm text-purple-100">Explore home-based businesses, flexible work and skill-based opportunities. Search and filter ideas that match your interests.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+            <div class="bg-white/15 rounded-xl p-3"><div class="text-xs text-purple-100">Matching opportunities</div><div id="opportunity-count" class="text-2xl font-bold">6</div></div>
+            <div class="bg-white/15 rounded-xl p-3"><div class="text-xs text-purple-100">Opportunity categories</div><div class="text-2xl font-bold">3</div></div>
+            <div class="bg-white/15 rounded-xl p-3"><div class="text-xs text-purple-100">Saved ideas</div><div id="saved-opportunity-count" class="text-2xl font-bold">0</div></div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="opportunity-search" type="search" placeholder="Search jobs, skills or keywords..." class="px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+          <select id="opportunity-type" class="px-3 py-2 border border-slate-300 rounded-lg text-sm"><option value="all">All opportunity types</option><option value="Home-based">Home-based</option><option value="Remote">Remote / Flexible</option><option value="Skill-based">Skill-based</option></select>
+          <select id="opportunity-time" class="px-3 py-2 border border-slate-300 rounded-lg text-sm"><option value="all">Any time commitment</option><option value="few-hours">A few hours / week</option><option value="part-time">Part-time</option><option value="full-time">Full-time</option></select>
+        </div>
+        <div id="opportunity-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        <p class="text-xs text-slate-500">Earnings are illustrative estimates, not guaranteed income. Verify employers and customers before sharing personal details. Never pay a fee to unlock a job.</p>
+      </section>
+
+      <!-- ==================== MODULE 5: AI FINANCIAL ASSISTANT ==================== -->
+      <section id="panel-ai" class="module-panel hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-3xl mx-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <div>
+            <h3 class="font-bold text-lg text-slate-900">Money Mate AI Financial Assistant</h3>
+            <p class="text-xs text-slate-500">Ask about budgeting, savings plans, SIPs, or small business pricing</p>
+          </div>
+          <span class="px-2.5 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full">AI Online</span>
+        </div>
+
+        <div id="chat-box" class="h-64 overflow-y-auto space-y-3 p-3 bg-slate-50 rounded-xl border border-slate-200 mb-4 text-sm">
+          <div class="bg-purple-100 text-purple-900 p-3 rounded-xl max-w-md">
+            Namaste! I'm your Money Mate AI. Based on your current net savings, you're doing great. Ask me anything—like <em>"How much should I save weekly for my oven?"</em> or <em>"How do I start a ₹1,000 SIP?"</em>
+          </div>
+        </div>
+
+        <form id="chat-form" class="flex gap-2">
+          <input type="text" id="chat-input" placeholder="Type your financial question here..." required
+            class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+          <button type="submit" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg text-sm">
+            Ask AI
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== MODULE 6: SCAM AWARENESS & DETECTOR ==================== -->
+      <section id="panel-scam" class="module-panel hidden space-y-6">
+        <div class="rounded-2xl bg-gradient-to-r from-rose-700 to-purple-700 text-white p-6 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-100">Money Mate • Digital Safety Centre</p>
+          <h3 class="text-2xl font-extrabold mt-1">Pause. Verify. Protect your money.</h3>
+          <p class="text-sm text-rose-50 mt-2 max-w-3xl">Learn common fraud patterns, check suspicious messages and links, practise safe decisions, and find official Indian reporting channels.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-xs font-semibold"><span class="bg-white/15 rounded-full px-3 py-1">Never share OTP / UPI PIN</span><span class="bg-white/15 rounded-full px-3 py-1">Never install unknown APKs</span><span class="bg-white/15 rounded-full px-3 py-1">Verify independently</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div><h3 class="font-bold text-lg">1. Suspicious message checker</h3><p class="text-sm text-slate-600">Paste an SMS, WhatsApp message, email or caller's claim. The checker runs locally in this browser.</p></div>
+            <textarea id="scam-input" rows="5" maxlength="5000" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" placeholder="Example: Your bank account will be blocked today. Click this link and share OTP to complete KYC..."></textarea>
+            <div class="flex flex-wrap gap-2"><button type="button" onclick="analyzeScam()" class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg text-sm">Analyse warning signs</button><button type="button" onclick="document.getElementById('scam-input').value='';document.getElementById('scam-result').classList.add('hidden')" class="px-4 py-2.5 border border-slate-300 rounded-lg text-sm">Clear</button></div>
+            <div id="scam-result" class="hidden p-4 rounded-xl text-sm" aria-live="polite"></div>
+            <p class="text-xs text-slate-500">Privacy: text is analysed in this page and is not uploaded by this checker. Avoid pasting passwords, OTPs, full card numbers or other sensitive personal information.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-lg">2. Suspicious link checker</h3>
+            <p class="text-sm text-slate-600">Paste a URL to inspect its visible structure. This does not visit the website or check a live threat-intelligence database.</p>
+            <input id="scam-url-input" type="text" maxlength="2000" placeholder="https://example.com/login" class="w-full p-3 border border-slate-300 rounded-lg text-sm" />
+            <button type="button" onclick="analyzeScamUrl()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-sm font-semibold">Inspect URL structure</button>
+            <div id="scam-url-result" class="hidden p-4 rounded-xl text-sm" aria-live="polite"></div>
+            <p class="text-xs text-slate-500">A padlock / HTTPS does not prove a site is genuine. Do not use a link from a message to sign in; open your bank or service app yourself.</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-end justify-between gap-2"><div><h3 class="font-bold text-lg">3. Know the common scam patterns</h3><p class="text-sm text-slate-600">Tap a card to see the warning signs and the safer response.</p></div><span class="text-xs text-slate-500">India-focused examples</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mt-4">
+            <details class="p-4 rounded-xl border border-rose-200 bg-rose-50"><summary class="font-bold text-sm cursor-pointer">UPI collect / QR fraud</summary><p class="text-xs mt-2 text-slate-700">A stranger says scan a QR code or approve a collect request to receive money or a refund. A UPI PIN authorises a payment; do not enter it to receive money.</p><p class="text-xs mt-2 font-semibold">Safer action: decline unknown collect requests and verify inside your UPI app.</p></details>
+            <details class="p-4 rounded-xl border border-amber-200 bg-amber-50"><summary class="font-bold text-sm cursor-pointer">Fake KYC / account block</summary><p class="text-xs mt-2 text-slate-700">A message threatens SIM, bank or wallet suspension unless you click a link, install an app or share an OTP.</p><p class="text-xs mt-2 font-semibold">Safer action: contact the provider using its official app, website or card number.</p></details>
+            <details class="p-4 rounded-xl border border-purple-200 bg-purple-50"><summary class="font-bold text-sm cursor-pointer">Work-from-home task scam</summary><p class="text-xs mt-2 text-slate-700">Easy online work promises high pay, then asks for deposits, recharge payments or more money to withdraw fake earnings.</p><p class="text-xs mt-2 font-semibold">Safer action: never pay to unlock tasks or withdraw wages.</p></details>
+            <details class="p-4 rounded-xl border border-blue-200 bg-blue-50"><summary class="font-bold text-sm cursor-pointer">Investment / trading fraud</summary><p class="text-xs mt-2 text-slate-700">A group or adviser promises fixed high returns, shares fake profit screenshots or pressures you to transfer funds to a personal account.</p><p class="text-xs mt-2 font-semibold">Safer action: verify registration and platform details independently; guaranteed high returns are a major warning sign.</p></details>
+            <details class="p-4 rounded-xl border border-orange-200 bg-orange-50"><summary class="font-bold text-sm cursor-pointer">Digital arrest / authority impersonation</summary><p class="text-xs mt-2 text-slate-700">Someone posing as police, a court, courier or government official threatens arrest and demands money, secrecy or a video call.</p><p class="text-xs mt-2 font-semibold">Safer action: do not transfer money; end the call and verify through an independently found official channel.</p></details>
+            <details class="p-4 rounded-xl border border-emerald-200 bg-emerald-50"><summary class="font-bold text-sm cursor-pointer">Parcel / customs fee scam</summary><p class="text-xs mt-2 text-slate-700">A caller claims a parcel contains illegal items or is held by customs and demands an urgent fee or personal details.</p><p class="text-xs mt-2 font-semibold">Safer action: check tracking with the courier's official website or app; do not call numbers in the message.</p></details>
+            <details class="p-4 rounded-xl border border-pink-200 bg-pink-50"><summary class="font-bold text-sm cursor-pointer">Romance / impersonation scam</summary><p class="text-xs mt-2 text-slate-700">A new online contact builds trust, claims an emergency or investment opportunity, and asks for money, gift cards or account access.</p><p class="text-xs mt-2 font-semibold">Safer action: never send money to someone you have not independently verified.</p></details>
+            <details class="p-4 rounded-xl border border-slate-200 bg-slate-50"><summary class="font-bold text-sm cursor-pointer">Loan app / screen-sharing scam</summary><p class="text-xs mt-2 text-slate-700">An app or caller asks for excessive permissions, contacts, photos, screen sharing or an advance fee to approve a loan.</p><p class="text-xs mt-2 font-semibold">Safer action: use regulated lenders, review permissions and never install remote-access apps at a caller's request.</p></details>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-lg">4. If money has been lost: act quickly</h3>
+            <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-2">
+              <li><strong>Call 1930 immediately</strong> to report financial cyber fraud. Also submit the complaint at the National Cyber Crime Reporting Portal.</li>
+              <li>Contact your bank and UPI/payment app through official channels. Ask them to report the transaction and take available steps to secure the account.</li>
+              <li>Save the UTR / transaction ID, amount, date and time, phone numbers, URLs, chat messages and screenshots.</li>
+              <li>Change compromised passwords from a trusted device, revoke unknown sessions and block affected cards/accounts where needed.</li>
+              <li>Do not pay anyone who promises to recover your money for an advance fee.</li>
+            </ol>
+            <div class="flex flex-wrap gap-3 text-sm"><a class="font-semibold text-purple-700 underline" href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener">National Cyber Crime Portal</a><a class="font-semibold text-purple-700 underline" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener">Sanchar Saathi – Chakshu</a></div>
+            <p class="text-xs text-slate-500">Chakshu is for reporting suspected fraudulent communications. If money has already been lost, use 1930 / cybercrime.gov.in instead. <a class="underline" href="https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12770" target="_blank" rel="noopener">RBI guidance</a>.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-lg">5. Personal digital-safety checklist</h3>
+            <p class="text-sm text-slate-600">Tick these off as you secure your accounts. Your selections stay in this page only.</p>
+            <div class="space-y-3 text-sm" id="scam-safety-checklist">
+              <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"> I use a unique password and two-factor authentication where available.</label>
+              <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"> I never share OTPs, UPI PINs, CVV or passwords with callers.</label>
+              <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"> I keep my phone, apps and operating system updated.</label>
+              <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"> I review app permissions and avoid unknown APK files.</label>
+              <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"> I verify payment details with the intended recipient before approving.</label>
+              <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"> I know how to contact my bank and report cyber fraud.</label>
+            </div>
+            <p id="scam-checklist-progress" class="text-xs font-semibold text-emerald-700" aria-live="polite">0 of 6 safety steps checked</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg">6. Scam-awareness mini quiz</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50"><p class="text-sm font-semibold">A caller says your account will close unless you share an OTP. What do you do?</p><select id="scam-q1" class="mt-3 w-full p-2 border rounded-lg text-sm"><option value="">Choose an answer</option><option value="a">Share OTP to keep account active</option><option value="b">End the call and contact the bank through official channels</option></select></div>
+            <div class="p-4 rounded-xl bg-slate-50"><p class="text-sm font-semibold">A stranger sends a QR code to receive a refund. What is safest?</p><select id="scam-q2" class="mt-3 w-full p-2 border rounded-lg text-sm"><option value="">Choose an answer</option><option value="a">Scan and enter UPI PIN</option><option value="b">Decline and verify the refund independently</option></select></div>
+            <div class="p-4 rounded-xl bg-slate-50"><p class="text-sm font-semibold">You received a suspicious fraud call but lost no money. Where can you report it?</p><select id="scam-q3" class="mt-3 w-full p-2 border rounded-lg text-sm"><option value="">Choose an answer</option><option value="a">Sanchar Saathi Chakshu</option><option value="b">Pay the caller to stop</option></select></div>
+          </div>
+          <button type="button" onclick="checkScamQuiz()" class="px-5 py-2 rounded-lg bg-purple-600 text-white text-sm font-semibold">Check my answers</button>
+          <p id="scam-quiz-result" class="text-sm" role="status" aria-live="polite"></p>
+        </div>
+        <p class="text-xs text-slate-500">Educational support only. The message and URL tools use local pattern checks, not live verification or an AI fraud database. They can miss scams and flag legitimate content. A clean result never proves a message, number or website is safe.</p>
+      </section>
+
+      <!-- ==================== MODULE 7: INVESTMENT GUIDE ==================== -->
+      <section id="panel-investments" class="module-panel hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-xl text-slate-900">Choose an investment path by goal and time horizon</h3>
+          <p class="text-sm text-slate-600 mt-1">Start with your emergency fund and high-interest debt. Match an option to when you need the money, how much value fluctuation you can tolerate, and whether you need quick access.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-5">
+            <article class="p-4 rounded-xl bg-sky-50 border border-sky-100"><h4 class="font-bold">Savings account / sweep deposit</h4><p class="text-sm text-slate-600 mt-1">Useful for emergency money and near-term needs. Check withdrawal access, fees and the bank’s terms.</p></article>
+            <article class="p-4 rounded-xl bg-emerald-50 border border-emerald-100"><h4 class="font-bold">Fixed / recurring deposits</h4><p class="text-sm text-slate-600 mt-1">Can suit planned short- or medium-term goals. Compare tenure, premature-withdrawal rules, tax and interest.</p></article>
+            <article class="p-4 rounded-xl bg-violet-50 border border-violet-100"><h4 class="font-bold">PPF</h4><p class="text-sm text-slate-600 mt-1">A long-term government-backed small-savings option with a 15-year maturity structure and withdrawal rules. Not ideal for money needed soon.</p></article>
+            <article class="p-4 rounded-xl bg-amber-50 border border-amber-100"><h4 class="font-bold">Mutual funds / SIP</h4><p class="text-sm text-slate-600 mt-1">SIP is a way to invest regularly, not a product or guaranteed return. Market-linked funds can fall in value; choose according to horizon and risk.</p></article>
+            <article class="p-4 rounded-xl bg-rose-50 border border-rose-100"><h4 class="font-bold">NSC / eligible Post Office schemes</h4><p class="text-sm text-slate-600 mt-1">Explore lock-in, eligibility, tax treatment and current notified rates before investing. Some schemes are restricted by age or other conditions.</p></article>
+            <article class="p-4 rounded-xl bg-slate-100 border border-slate-200"><h4 class="font-bold">Government securities</h4><p class="text-sm text-slate-600 mt-1">Can be accessed through RBI Retail Direct. Prices may fluctuate if sold before maturity; understand maturity and interest-payment terms.</p></article>
+          </div>
+          <div class="mt-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900"><strong>Safety check:</strong> Avoid “guaranteed high returns”, pressure to act immediately, unregistered advisers, and requests to transfer money to personal accounts. Verify intermediaries through SEBI/RBI/official government sources.</div>
+          <div class="flex flex-wrap gap-4 mt-4 text-sm"><a class="text-purple-700 underline" href="https://investor.sebi.gov.in/" target="_blank" rel="noopener">SEBI Investor Education</a><a class="text-purple-700 underline" href="https://rbiretaildirect.org.in/" target="_blank" rel="noopener">RBI Retail Direct</a><a class="text-purple-700 underline" href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">India Post small savings</a></div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg">Build your investment plan step by step</h3>
+          <p class="text-sm text-slate-600 mt-1">Use this as an educational checklist—not a personal recommendation. Your choice should reflect your goal, time horizon, ability to handle losses and need for access to cash.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <article class="rounded-xl border border-slate-200 p-4"><h4 class="font-bold">1. Set the goal and date</h4><p class="text-sm text-slate-600 mt-1">Separate near-term needs (generally within 3 years), medium-term goals and long-term goals. Money needed soon usually should not depend on volatile markets.</p></article>
+            <article class="rounded-xl border border-slate-200 p-4"><h4 class="font-bold">2. Prepare your foundation</h4><p class="text-sm text-slate-600 mt-1">Build an accessible emergency reserve, review insurance needs and prioritise expensive debt before taking substantial market risk.</p></article>
+            <article class="rounded-xl border border-slate-200 p-4"><h4 class="font-bold">3. Understand the risk</h4><p class="text-sm text-slate-600 mt-1">Ask whether you could stay invested if values fell, whether you can afford a loss, and whether you understand the product. Risk tolerance and risk capacity are different.</p></article>
+            <article class="rounded-xl border border-slate-200 p-4"><h4 class="font-bold">4. Diversify and review</h4><p class="text-sm text-slate-600 mt-1">Avoid concentrating all savings in one company, sector or product. Review periodically and rebalance only when your plan or allocation requires it—not because of daily market noise.</p></article>
+          </div>
+          <h4 class="font-bold mt-5">Know the main investment building blocks</h4>
+          <div class="overflow-x-auto mt-2"><table class="w-full text-sm text-left"><thead><tr class="border-b"><th class="py-2 pr-3">Type</th><th class="py-2 pr-3">What to understand</th><th class="py-2">Main risks / limits</th></tr></thead><tbody class="text-slate-600"><tr class="border-b"><td class="py-2 pr-3 font-semibold text-slate-800">Equity</td><td class="py-2 pr-3">Ownership in companies; often used for long horizons.</td><td class="py-2">Prices can fall sharply; no assured return.</td></tr><tr class="border-b"><td class="py-2 pr-3 font-semibold text-slate-800">Debt / bonds</td><td class="py-2 pr-3">Lending to governments or companies; check credit quality and duration.</td><td class="py-2">Credit, interest-rate and liquidity risk; not all debt products are risk-free.</td></tr><tr class="border-b"><td class="py-2 pr-3 font-semibold text-slate-800">Gold</td><td class="py-2 pr-3">May diversify some portfolios; compare product structure and costs.</td><td class="py-2">Price volatility; no regular income from physical gold.</td></tr><tr><td class="py-2 pr-3 font-semibold text-slate-800">Cash / deposits</td><td class="py-2 pr-3">Useful for liquidity and planned expenses.</td><td class="py-2">Inflation can reduce purchasing power; check deposit terms and applicable protection limits.</td></tr></tbody></table></div>
+          <div class="mt-4 p-4 rounded-xl bg-sky-50 border border-sky-100"><h4 class="font-bold text-sm">Before investing in a mutual fund</h4><ul class="list-disc pl-5 mt-2 text-sm text-slate-700 space-y-1"><li>Read the Scheme Information Document and Key Information Memorandum.</li><li>Understand the Risk-o-meter, benchmark, asset mix and investment objective.</li><li>Compare expense ratio, exit load, lock-in and tax treatment.</li><li>Check whether the fund and intermediary are properly registered; never rely only on social-media tips.</li><li>Remember: SIP is a contribution method, not a guarantee or a separate asset class.</li></ul></div>
+        </div>
+        <!-- Savings-linked investment planner: uses only contributions explicitly recorded in the Savings Planner. -->
+        <div class="bg-white p-6 rounded-2xl border border-emerald-200 shadow-sm" id="invest-my-savings">
+          <div class="flex flex-wrap justify-between items-start gap-3">
+            <div>
+              <h3 class="font-bold text-xl text-slate-900">Invest My Savings</h3>
+              <p class="text-sm text-slate-600 mt-1">A learning tool connected to the money you have actually recorded in your Savings Planner.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold">Savings-linked</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div class="rounded-xl bg-emerald-50 p-4"><p class="text-xs text-emerald-800">Recorded savings for your goal</p><p id="invest-recorded-savings" class="text-2xl font-bold text-emerald-900">₹0</p><p id="invest-savings-goal" class="text-xs text-emerald-800 mt-1">No savings goal recorded</p></div>
+            <div class="rounded-xl bg-slate-50 p-4"><p class="text-xs text-slate-600">Potential amount after your reserve</p><p id="invest-available-amount" class="text-2xl font-bold text-slate-900">₹0</p><p class="text-xs text-slate-500 mt-1">An estimate only—not a direction to invest.</p></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div><label for="invest-emergency-reserve" class="block text-xs font-semibold text-slate-600 mb-1">Amount you want to keep accessible (₹)</label><input id="invest-emergency-reserve" type="number" min="0" step="1" value="0" class="w-full p-2 border border-slate-300 rounded-lg text-sm" oninput="updateSavingsInvestmentPlan()"><p class="text-xs text-slate-500 mt-1">Enter the portion of these recorded savings you do not want exposed to investment risk. Build an adequate emergency fund before investing.</p></div>
+            <div><label for="invest-goal-horizon" class="block text-xs font-semibold text-slate-600 mb-1">When will you need this money?</label><select id="invest-goal-horizon" class="w-full p-2 border border-slate-300 rounded-lg text-sm" onchange="updateSavingsInvestmentPlan()"><option value="short">Within 3 years</option><option value="medium">In 3–5 years</option><option value="long">After 5+ years</option><option value="unsure">I am not sure yet</option></select><p class="text-xs text-slate-500 mt-1">Choose based on the date you expect to use the money.</p></div>
+          </div>
+          <div id="invest-savings-plan-result" class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm" aria-live="polite">Your recorded savings plan will appear here. Add contributions in Savings Planner to get started.</div>
+          <div class="mt-3 flex flex-wrap gap-2"><button type="button" onclick="updateSavingsInvestmentPlan()" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-semibold">Update my savings plan</button><button type="button" onclick="document.getElementById('invest-emergency-reserve').value='0';updateSavingsInvestmentPlan()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm">Reset reserve</button></div>
+          <p class="text-xs text-slate-500 mt-3">This planner does not move, withdraw or invest money. It uses your recorded savings total for illustration only. It does not know your full expenses, debts, insurance, other savings or tax position. Verify product terms and consult a SEBI-registered investment adviser if you need personalised advice.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-rose-200 shadow-sm">
+          <h3 class="font-bold text-lg text-rose-800">Investment scam spotter</h3>
+          <p class="text-sm text-slate-600 mt-1">Paste an investment pitch, WhatsApp message or social-media promotion. Money Mate checks for common warning phrases locally in your browser.</p>
+          <textarea id="investment-scam-input" rows="4" maxlength="5000" class="w-full mt-3 p-3 border border-slate-300 rounded-lg text-sm" placeholder="Example: Join our VIP trading group. Guaranteed 5% weekly returns. Transfer funds to this personal UPI ID to activate your account..."></textarea>
+          <div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="analyzeInvestmentScam()" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-sm font-semibold">Check investment pitch</button><button type="button" onclick="document.getElementById('investment-scam-input').value='';document.getElementById('investment-scam-result').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-slate-300 text-sm">Clear</button></div>
+          <div id="investment-scam-result" class="hidden mt-3 p-4 rounded-xl text-sm" aria-live="polite"></div>
+          <p class="text-xs text-slate-500 mt-3">This is a basic phrase-based warning tool, not a SEBI/RBI verification service, live fraud database or legal assessment. It can miss scams and flag legitimate offers. Do not paste account numbers, passwords, OTPs or other private information.</p>
+          <div class="mt-3 text-sm"><strong>Verify independently:</strong> <a class="text-purple-700 underline" href="https://www.sebi.gov.in/" target="_blank" rel="noopener">SEBI</a> · <a class="text-purple-700 underline" href="https://investor.sebi.gov.in/" target="_blank" rel="noopener">SEBI Investor</a> · <a class="text-purple-700 underline" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">National Cyber Crime Reporting Portal</a></div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg">Investment terms, simply explained</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm"><p><strong>Compounding:</strong> returns can earn returns over time; actual growth is not smooth or guaranteed.</p><p><strong>Inflation:</strong> rising prices reduce what the same amount of money can buy.</p><p><strong>Volatility:</strong> how much an investment’s value moves up and down.</p><p><strong>Liquidity:</strong> how easily you can access money without a large loss or delay.</p><p><strong>Expense ratio:</strong> recurring fund operating cost expressed as a percentage.</p><p><strong>Asset allocation:</strong> how your money is divided among asset types such as equity, debt and cash.</p></div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg">SIP future-value illustration</h3>
+          <p class="text-sm text-slate-600">Change the inputs to explore a hypothetical monthly investment. Returns are not guaranteed and actual mutual-fund values vary.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+            <div><label for="sip-monthly" class="block text-xs font-semibold text-slate-600 mb-1">Monthly amount (₹)</label><input id="sip-monthly" type="number" min="100" step="100" value="2000" class="w-full p-2 border rounded-lg"></div>
+            <div><label for="sip-years" class="block text-xs font-semibold text-slate-600 mb-1">Years</label><input id="sip-years" type="number" min="1" max="40" value="5" class="w-full p-2 border rounded-lg"></div>
+            <div><label for="sip-rate" class="block text-xs font-semibold text-slate-600 mb-1">Assumed annual return (%)</label><input id="sip-rate" type="number" min="0" max="30" step="0.5" value="8" class="w-full p-2 border rounded-lg"></div>
+          </div>
+          <button type="button" onclick="calculateSIP()" class="mt-4 px-4 py-2 rounded-lg bg-purple-600 text-white text-sm font-semibold">Calculate illustration</button>
+          <div id="sip-result" class="mt-4 p-4 rounded-xl bg-purple-50 text-sm" aria-live="polite">Enter values and calculate to see an estimate.</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Backend Status Footer -->
+    <footer class="bg-white border-t border-slate-200 py-3 px-6 text-xs text-slate-500 flex justify-between items-center">
+      <span>Architecture: Firebase Authentication → Personal Dashboard → 7 Modules → Cloud Firestore</span>
+      <span class="text-emerald-600 font-semibold">● Firebase Cloud Database</span>
+    </footer>
+  </div>
+
+  <!-- ==================== 4. BACKEND LOGIC & DATABASE SIMULATION ==================== -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    // ==================== FIREBASE CONFIGURATION ====================
+    // Replace the placeholder values below with your Firebase Web App config.
+    // Firebase Console > Project settings > General > Your apps > SDK setup.
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHwl4VBgohc5yn12AO0s1ShrlfmYHAPI0",
+      authDomain: "money-mate-332e5.firebaseapp.com",
+      projectId: "money-mate-332e5",
+      storageBucket: "money-mate-332e5.firebasestorage.app",
+      messagingSenderId: "741690830662",
+      appId: "1:741690830662:web:fe6712a901862bc1c83f47",
+      measurementId: "G-9NYSHXS836"
+    };
+
+    const firebaseConfigured =
+      firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY" &&
+      firebaseConfig.projectId !== "PASTE_YOUR_PROJECT_ID";
+
+    let auth = null;
+    let cloudDB = null;
+    if (firebaseConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      cloudDB = firebase.firestore();
+    }
+
+    // Dashboard data is stored in Firestore under the authenticated user's UID.
+    // The old Local Storage key is read only once to offer migration of old records.
+    const DATA_PREFIX = "moneyMateDB_";
+    let appState = null;
+    let currentUserEmail = null;
+    let currentUserUid = null;
+    let expenseChartInstance = null;
+
+    function setAuthMessage(message, success = false) {
+      const el = document.getElementById("auth-message");
+      el.className = `text-sm text-center mt-3 ${success ? "text-emerald-600" : "text-rose-600"}`;
+      el.textContent = message;
+    }
+
+    function userDataRef(uid) {
+      return cloudDB.collection("users").doc(uid).collection("privateData").doc("moneyMate");
+    }
+
+    async function saveDB() {
+      if (!appState || !currentUserUid || !cloudDB) return;
+      renderAll();
+      try {
+        await userDataRef(currentUserUid).set({
+          ...appState,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (error) {
+        console.error("Cloud save failed:", error);
+        setAuthMessage("Your changes could not sync to Firebase. Check your internet connection and Firestore rules.");
+      }
+    }
+
+    function makeDefaultState(name, email) {
+      return {
+        user: { name, email },
+        goal: { title: "", target: 0, saved: 0, contributions: [] },
+        completedLessons: [],
+        savedOpportunities: [],
+        transactions: []
+      };
+    }
+
+    function normalizeAppState(data, name, email) {
+      const state = data && typeof data === "object" ? data : makeDefaultState(name, email);
+      if (!state.user) state.user = { name, email };
+      if (!state.user.name) state.user.name = name;
+      state.user.email = email;
+      if (!state.goal || typeof state.goal !== "object") state.goal = { title: "", target: 0, saved: 0, contributions: [] };
+      state.goal.saved = Number.isFinite(Number(state.goal.saved)) && Number(state.goal.saved) > 0 ? Number(state.goal.saved) : 0;
+      if (!Array.isArray(state.goal.contributions)) state.goal.contributions = [];
+      // Remove the old built-in example goal so each user can enter their own goal.
+      if (state.goal.title === "My Savings Goal" || state.goal.title === "Commercial Baking Oven & Emergency Fund") {
+        state.goal = { title: "", target: 0, saved: 0, contributions: [] };
+      }
+      state.goal.title = typeof state.goal.title === "string" ? state.goal.title : "";
+      state.goal.target = Number.isFinite(Number(state.goal.target)) && Number(state.goal.target) > 0
+        ? Number(state.goal.target) : 0;
+      if (!Array.isArray(state.transactions)) state.transactions = [];
+      if (!Array.isArray(state.completedLessons)) state.completedLessons = [];
+      if (!Array.isArray(state.savedOpportunities)) state.savedOpportunities = [];
+      return state;
+    }
+
+    function showAuthMode(mode) {
+      const login = mode === "login";
+      document.getElementById("login-form").classList.toggle("hidden", !login);
+      document.getElementById("register-form").classList.toggle("hidden", login);
+      document.getElementById("show-login").className = login
+        ? "flex-1 py-2 rounded-lg bg-purple-600 text-white font-semibold"
+        : "flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold";
+      document.getElementById("show-register").className = login
+        ? "flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold"
+        : "flex-1 py-2 rounded-lg bg-purple-600 text-white font-semibold";
+      document.getElementById("auth-message").textContent = "";
+    }
+
+    document.getElementById("show-login").addEventListener("click", () => showAuthMode("login"));
+    document.getElementById("show-register").addEventListener("click", () => showAuthMode("register"));
+
+    function firebaseErrorMessage(error) {
+      const messages = {
+        "auth/email-already-in-use": "This email already has an account. Please log in.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Please choose a password with at least 6 characters.",
+        "auth/invalid-credential": "Incorrect email or password. Please try again.",
+        "auth/user-not-found": "No account was found for this email. Please create an account.",
+        "auth/wrong-password": "Incorrect email or password. Please try again.",
+        "auth/network-request-failed": "Network error. Check your internet connection and try again.",
+        "permission-denied": "Firebase denied access. Check your Firestore security rules."
+      };
+      return messages[error.code] || error.message || "Something went wrong. Please try again.";
+    }
+
+    // Registration uses Firebase Authentication; passwords are never stored in this HTML or Firestore.
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!firebaseConfigured) {
+        setAuthMessage("Firebase is not configured yet. Add your Firebase Web App config in the code first.");
+        return;
+      }
+      const name = document.getElementById("register-name").value.trim();
+      const email = document.getElementById("register-email").value.trim().toLowerCase();
+      const password = document.getElementById("register-password").value;
+      try {
+        const credential = await auth.createUserWithEmailAndPassword(email, password);
+        await credential.user.updateProfile({ displayName: name });
+        await userDataRef(credential.user.uid).set(makeDefaultState(name, email));
+        await auth.signOut();
+        document.getElementById("register-form").reset();
+        document.getElementById("login-email").value = email;
+        showAuthMode("login");
+        setAuthMessage("Account created successfully in Firebase. Please log in.", true);
+      } catch (error) {
+        console.error("Registration failed:", error);
+        setAuthMessage(firebaseErrorMessage(error));
+      }
+    });
+
+    async function loadUserDashboard(user) {
+      currentUserUid = user.uid;
+      currentUserEmail = (user.email || "").toLowerCase();
+      const profileName = user.displayName || currentUserEmail.split("@")[0] || "User";
+      const cloudDoc = await userDataRef(user.uid).get();
+
+      if (cloudDoc.exists) {
+        appState = normalizeAppState(cloudDoc.data(), profileName, currentUserEmail);
+      } else {
+        // One-time migration of this email's old browser-only dashboard data, if present.
+        const oldData = localStorage.getItem(DATA_PREFIX + currentUserEmail);
+        appState = normalizeAppState(oldData ? JSON.parse(oldData) : null, profileName, currentUserEmail);
+        await userDataRef(user.uid).set(appState);
+      }
+
+      initLessonPlayers();
+      updateLessonCards();
+      document.getElementById("login-form").reset();
+      document.getElementById("user-display-name").textContent = appState.user.name;
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      switchTab("tracker");
+      renderAll();
+      renderOpportunities();
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!firebaseConfigured) {
+        setAuthMessage("Firebase is not configured yet. Add your Firebase Web App config in the code first.");
+        return;
+      }
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      try {
+        setAuthMessage("Signing in…", true);
+        const credential = await auth.signInWithEmailAndPassword(email, password);
+        await loadUserDashboard(credential.user);
+      } catch (error) {
+        console.error("Login failed:", error);
+        setAuthMessage(firebaseErrorMessage(error));
+      }
+    });
+
+    async function logout() {
+      try {
+        if (appState && currentUserUid) await saveDB();
+        if (auth) await auth.signOut();
+      } catch (error) {
+        console.error("Logout/save failed:", error);
+      }
+      appState = null;
+      currentUserEmail = null;
+      currentUserUid = null;
+      if (expenseChartInstance) {
+        expenseChartInstance.destroy();
+        expenseChartInstance = null;
+      }
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      showAuthMode("login");
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
+    if (!firebaseConfigured) {
+      setAuthMessage("Setup required: add your Firebase Web App configuration to connect Money Mate.");
+    }
+
+    // Income Finder catalogue and per-account saved ideas.
+    const opportunities = [
+      {id:"baking",title:"Home Baking & Custom Orders",type:"Home-based",time:"part-time",range:"₹8,000–₹25,000 / month",skills:"Baking, cooking, customer service",description:"Prepare cakes, snacks or festive hampers from home and take pre-orders from nearby customers.",steps:["Choose a small menu and calculate ingredient costs.","Take clear sample photos and prepare a price list.","Start with known customers and collect feedback."],note:"Check applicable food-safety and local business requirements."},
+      {id:"tailoring",title:"Tailoring & Alteration Services",type:"Home-based",time:"few-hours",range:"₹5,000–₹18,000 / month",skills:"Stitching, measurement, design",description:"Offer clothing repairs, alterations and simple custom stitching services.",steps:["List services and delivery times.","Photograph sample work.","Ask nearby boutiques and neighbours for referrals."],note:"Confirm measurements, delivery dates and payment terms."},
+      {id:"books",title:"Small-Business Bookkeeping",type:"Remote",time:"part-time",range:"₹8,000–₹22,000 / month",skills:"Basic maths, spreadsheets, record keeping",description:"Help small shops record sales, expenses, invoices and monthly summaries.",steps:["Practise spreadsheet-based records.","Create a sample monthly report.","Approach verified local businesses with a clear service offer."],note:"Keep client financial information private and agree on scope in writing."},
+      {id:"social",title:"Social Media Page Assistant",type:"Remote",time:"part-time",range:"₹7,000–₹20,000 / month",skills:"Phone photography, writing, social media",description:"Create posts, reply to enquiries and maintain product catalogues for small businesses.",steps:["Prepare five sample posts.","Choose a business category you understand.","Offer a small trial package with clear deliverables."],note:"Never ask for or share account passwords; use delegated access."},
+      {id:"tutoring",title:"Online or Home Tutoring",type:"Skill-based",time:"few-hours",range:"₹4,000–₹20,000 / month",skills:"Subject knowledge, communication, teaching",description:"Teach school subjects, languages or practical skills in small groups.",steps:["Select subjects and age groups you can teach.","Prepare a short demo lesson.","Set class timings, fees and cancellation rules."],note:"Use parent-approved communication for sessions with minors."},
+      {id:"crafts",title:"Handmade Products & Workshops",type:"Skill-based",time:"part-time",range:"₹5,000–₹18,000 / month",skills:"Craft, art, jewellery, decoration",description:"Sell handmade gifts or conduct small art, craft or hobby workshops.",steps:["Choose a product with manageable material costs.","Make samples and calculate a fair price.","Promote through community groups and local events."],note:"Include materials, packaging, delivery and platform costs in pricing."}
+    ];
+
+    function renderOpportunities() {
+      const list = document.getElementById("opportunity-list");
+      if (!list || !appState) return;
+      if (!Array.isArray(appState.savedOpportunities)) appState.savedOpportunities = [];
+      const q = document.getElementById("opportunity-search").value.toLowerCase().trim();
+      const type = document.getElementById("opportunity-type").value;
+      const time = document.getElementById("opportunity-time").value;
+      const filtered = opportunities.filter(item => (type === "all" || item.type === type) && (time === "all" || item.time === time) && (!q || [item.title,item.description,item.skills,item.type].join(" ").toLowerCase().includes(q)));
+      document.getElementById("opportunity-count").textContent = filtered.length;
+      document.getElementById("saved-opportunity-count").textContent = appState.savedOpportunities.length;
+      if (!filtered.length) { list.innerHTML = '<div class="col-span-full bg-white rounded-xl p-8 text-center text-slate-500">No matching opportunities. Try another search or filter.</div>'; return; }
+      list.innerHTML = filtered.map(item => {
+        const saved = appState.savedOpportunities.includes(item.id);
+        return `<article class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex justify-between items-center gap-2"><span class="px-2.5 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-md">${item.type}</span><button type="button" data-save-opportunity="${item.id}" class="text-xs font-semibold text-purple-700">${saved ? "★ Saved" : "☆ Save idea"}</button></div>
+          <h4 class="font-bold text-lg mt-3">${item.title}</h4><p class="text-sm text-slate-600 mt-2">${item.description}</p>
+          <p class="mt-3 text-sm font-semibold text-emerald-700">Illustrative earning range: ${item.range}</p><p class="mt-2 text-xs text-slate-500"><strong>Useful skills:</strong> ${item.skills}</p>
+          <p class="mt-3 text-xs font-bold text-slate-700">How to get started</p><ol class="list-decimal pl-5 mt-1 text-xs text-slate-600 space-y-1">${item.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+          <p class="mt-3 p-2 bg-amber-50 rounded-lg text-xs text-amber-800"><strong>Tip:</strong> ${item.note}</p></article>`;
+      }).join("");
+      list.querySelectorAll("[data-save-opportunity]").forEach(button => button.addEventListener("click", () => {
+        const id = button.dataset.saveOpportunity;
+        appState.savedOpportunities = appState.savedOpportunities.includes(id) ? appState.savedOpportunities.filter(x => x !== id) : [...appState.savedOpportunities, id];
+        saveDB(); renderOpportunities();
+      }));
+    }
+    ["opportunity-search","opportunity-type","opportunity-time"].forEach(id => document.getElementById(id).addEventListener(id === "opportunity-search" ? "input" : "change", renderOpportunities));
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      document.querySelectorAll(".module-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`panel-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("tab-active");
+        btn.classList.add("text-slate-600");
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add("tab-active");
+      activeBtn.classList.remove("text-slate-600");
+    }
+
+    // Add Transaction
+    document.getElementById("tx-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newTx = {
+        id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+        type: document.getElementById("tx-type").value,
+        desc: document.getElementById("tx-desc").value,
+        category: document.getElementById("tx-category").value,
+        amount: parseFloat(document.getElementById("tx-amount").value)
+      };
+      appState.transactions.unshift(newTx);
+      document.getElementById("tx-desc").value = "";
+      document.getElementById("tx-amount").value = "";
+      saveDB();
+    });
+
+    // Save the user's own savings goal name and target amount.
+    function updateSavingsGoal() {
+      if (!appState) return;
+      const titleInput = document.getElementById("new-goal-title");
+      const targetInput = document.getElementById("new-goal-target");
+      const message = document.getElementById("goal-message");
+      const title = titleInput.value.trim();
+      const target = Number(targetInput.value);
+
+      if (!title) {
+        message.textContent = "Please enter a name for your savings goal.";
+        message.className = "text-sm text-rose-600";
+        titleInput.focus();
+        return;
+      }
+      if (!targetInput.value || !Number.isFinite(target) || target <= 0) {
+        message.textContent = "Please enter a target amount greater than ₹0.";
+        message.className = "text-sm text-rose-600";
+        targetInput.focus();
+        return;
+      }
+
+      appState.goal = { ...appState.goal, title, target, saved: Number(appState.goal.saved) || 0, contributions: Array.isArray(appState.goal.contributions) ? appState.goal.contributions : [] };
+      message.textContent = "Your savings goal has been saved.";
+      message.className = "text-sm text-emerald-700";
+      saveDB();
+    }
+
+    // Record actual transfers into the goal; never infer saved cash from net income.
+    function recordGoalContribution() {
+      if (!appState) return;
+      const amountEl = document.getElementById("goal-contribution");
+      const amount = Number(amountEl.value);
+      if (!Number.isFinite(amount) || amount <= 0) { alert("Enter a contribution greater than ₹0."); amountEl.focus(); return; }
+      if (!Array.isArray(appState.goal.contributions)) appState.goal.contributions = [];
+      appState.goal.contributions.unshift({ id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), amount, note: document.getElementById("goal-contribution-note").value.trim(), date: new Date().toISOString() });
+      appState.goal.saved = appState.goal.contributions.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      amountEl.value = ""; document.getElementById("goal-contribution-note").value = "";
+      saveDB();
+    }
+
+    function updateSavingsInvestmentPlan() {
+      const saved = appState && appState.goal ? Math.max(0, Number(appState.goal.saved) || 0) : 0;
+      const reserveEl = document.getElementById("invest-emergency-reserve");
+      const reserve = Math.max(0, Number(reserveEl && reserveEl.value) || 0);
+      const available = Math.max(0, saved - reserve);
+      const horizon = document.getElementById("invest-goal-horizon").value;
+      const savedEl = document.getElementById("invest-recorded-savings");
+      const availableEl = document.getElementById("invest-available-amount");
+      const goalEl = document.getElementById("invest-savings-goal");
+      const result = document.getElementById("invest-savings-plan-result");
+      if (!savedEl || !availableEl || !goalEl || !result) return;
+      savedEl.textContent = `₹${saved.toLocaleString("en-IN", {maximumFractionDigits: 2})}`;
+      availableEl.textContent = `₹${available.toLocaleString("en-IN", {maximumFractionDigits: 2})}`;
+      goalEl.textContent = appState && appState.goal && appState.goal.title ? `Goal: ${appState.goal.title}` : "No savings goal recorded";
+      let guidance = "First define the goal and date. Keep money accessible until you know when you will need it.";
+      if (horizon === "short") guidance = "For money needed within 3 years, prioritise capital stability and access. Compare bank savings accounts, sweep facilities, recurring deposits or fixed deposits; check premature-withdrawal terms and applicable deposit protection. Avoid relying on equity-market returns for a near-term goal.";
+      if (horizon === "medium") guidance = "For a 3–5 year goal, keep the amount needed on a fixed date in lower-volatility, suitable deposits or other carefully understood instruments. Market-linked investments can still be down when you need the money, so avoid taking risk you cannot absorb.";
+      if (horizon === "long") guidance = "For a 5+ year goal, you can learn about diversified mutual funds and SIPs alongside suitable debt or government-backed savings options. Equity funds can fall substantially; choose only after understanding risk, costs, liquidity and tax, and avoid investing money you cannot afford to leave invested.";
+      if (horizon === "unsure") guidance = "If the date is uncertain, keep the money in an accessible, lower-volatility place while you clarify the goal. Do not choose a lock-in or volatile product until you understand when you may need the funds.";
+      let status = "";
+      if (saved <= 0) status = "You have not recorded any savings contributions yet. Go to Savings Planner and record the money you have actually set aside. The dashboard balance is not automatically counted as saved.";
+      else if (reserve >= saved) status = "Your chosen accessible reserve is equal to or greater than the recorded savings. Based on these inputs, there is no surplus marked as potentially investable. That is okay—do not invest money needed for emergencies or your near-term goal.";
+      else status = `Based on your inputs, ₹${available.toLocaleString("en-IN", {maximumFractionDigits: 2})} remains after the reserve you chose. This is only a planning figure; confirm you have adequate emergency savings and have considered debts and upcoming expenses before making any investment decision.`;
+      result.innerHTML = `<p class="font-semibold text-slate-900">${escapeHTML(status)}</p><p class="mt-2 text-slate-700">${escapeHTML(guidance)}</p><p class="mt-2 text-xs text-slate-500">Recorded savings are contributions to “${escapeHTML(appState && appState.goal && appState.goal.title ? appState.goal.title : "your goal") }”. If this money is already committed to that goal, do not treat it as surplus for a different investment.</p>`;
+    }
+
+    function calculateSIP() {
+      const monthly = Number(document.getElementById("sip-monthly").value);
+      const years = Number(document.getElementById("sip-years").value);
+      const annualRate = Number(document.getElementById("sip-rate").value);
+      const out = document.getElementById("sip-result");
+      if (!(monthly > 0) || !(years > 0) || years > 40 || annualRate < 0 || annualRate > 30 || !Number.isFinite(annualRate)) { out.textContent = "Please enter a monthly amount above ₹0, 1–40 years and an assumed return from 0% to 30%."; return; }
+      const months = Math.round(years * 12);
+      const rate = annualRate / 1200;
+      const invested = monthly * months;
+      const value = rate === 0 ? invested : monthly * (((Math.pow(1 + rate, months) - 1) / rate) * (1 + rate));
+      out.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><div><div class="text-xs text-slate-500">Invested amount</div><strong>₹${Math.round(invested).toLocaleString("en-IN")}</strong></div><div><div class="text-xs text-slate-500">Illustrative value</div><strong class="text-purple-800">₹${Math.round(value).toLocaleString("en-IN")}</strong></div><div><div class="text-xs text-slate-500">Illustrative gain</div><strong>₹${Math.round(value-invested).toLocaleString("en-IN")}</strong></div></div><p class="text-xs text-slate-500 mt-3">Assumes monthly contributions at month-end adjustment convention (beginning-of-month approximation), a constant ${annualRate}% annual rate compounded monthly, and no taxes, fees or exit loads. Actual returns can be lower or negative.</p>`;
+    }
+
+    function checkScamQuiz() {
+      const answers = [document.getElementById("scam-q1").value, document.getElementById("scam-q2").value, document.getElementById("scam-q3").value];
+      const result = document.getElementById("scam-quiz-result");
+      if (answers.some(value => !value)) { result.textContent = "Please answer all three questions first."; result.className = "text-sm text-amber-700"; return; }
+      const score = answers.filter((value, index) => value === ["b", "b", "a"][index]).length;
+      result.textContent = `You scored ${score}/3. ${score === 3 ? "Excellent — you recognised all three safe actions." : "Review the explanations: never share OTPs, never enter a UPI PIN to receive money, and use the correct official reporting channel."}`;
+      result.className = score === 3 ? "text-sm text-emerald-700 font-semibold" : "text-sm text-amber-700";
+    }
+
+    function analyzeScamUrl() {
+      const raw = document.getElementById("scam-url-input").value.trim();
+      const box = document.getElementById("scam-url-result");
+      box.classList.remove("hidden");
+      if (!raw) { box.className = "p-4 rounded-xl text-sm bg-amber-50 border border-amber-200"; box.textContent = "Paste a URL first."; return; }
+      let url;
+      try { url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`); }
+      catch { box.className = "p-4 rounded-xl text-sm bg-rose-50 border border-rose-200"; box.textContent = "This does not look like a valid URL. Do not open it. Check the spelling with the sender through another channel."; return; }
+      const host = url.hostname.toLowerCase();
+      const flags = [];
+      if (url.protocol !== "https:") flags.push("Not using HTTPS (connection may not be encrypted).");
+      if (url.username || url.password || raw.includes("@")) flags.push("Contains an @ sign or embedded login details; this can disguise the actual destination.");
+      if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host)) flags.push("Uses a numeric IP address instead of a familiar domain name.");
+      if (host.startsWith("xn--") || host.split(".").some(part => part.startsWith("xn--"))) flags.push("Contains an internationalised/punycode domain; inspect carefully for look-alike characters.");
+      if (/bit\.ly|tinyurl|t\.co|goo\.gl|cutt\.ly|rb\.gy|shorturl/i.test(host)) flags.push("Uses a URL-shortening service, so the final destination is hidden.");
+      if (host.includes("-") || /secure|verify|kyc|login|update|support|refund|bank/i.test(host)) flags.push("Domain wording may imitate a trusted brand or create a false sense of urgency. Check the exact registered domain.");
+      if (url.port && !["80", "443"].includes(url.port)) flags.push("Uses an unusual network port.");
+      box.className = `p-4 rounded-xl text-sm border ${flags.length ? "bg-amber-50 border-amber-300 text-amber-950" : "bg-slate-50 border-slate-300 text-slate-800"}`;
+      const heading = document.createElement("strong"); heading.textContent = flags.length ? "Review this URL carefully" : "No simple URL pattern was flagged"; box.replaceChildren(heading);
+      const domain = document.createElement("p"); domain.className = "mt-2 break-all"; domain.textContent = `Host shown: ${host}`; box.appendChild(domain);
+      if (flags.length) { const ul = document.createElement("ul"); ul.className = "list-disc pl-5 mt-2 space-y-1"; flags.forEach(flag => { const li = document.createElement("li"); li.textContent = flag; ul.appendChild(li); }); box.appendChild(ul); }
+      const note = document.createElement("p"); note.className = "mt-3 font-semibold"; note.textContent = "This is only a structural check. It does not look up domain ownership, reputation, malware or the real destination of a shortened link. Do not sign in or pay through an unexpected link."; box.appendChild(note);
+    }
+
+    function updateScamChecklist() {
+      const items = [...document.querySelectorAll("#scam-safety-checklist input[type=checkbox]")];
+      const done = items.filter(item => item.checked).length;
+      const label = document.getElementById("scam-checklist-progress");
+      if (label) label.textContent = `${done} of ${items.length} safety steps checked`;
+    }
+    document.addEventListener("change", event => { if (event.target.matches("#scam-safety-checklist input[type=checkbox]")) updateScamChecklist(); });
+
+    // YouTube player API: a lesson is completed only when its video reaches the end.
+    const lessonPlayers = {};
+    let youtubeApiReady = false;
+
+    function initLessonPlayers() {
+      if (!youtubeApiReady || !window.YT || !YT.Player) return;
+      [1, 2, 3].forEach((lessonId) => {
+        if (lessonPlayers[lessonId]) return;
+        lessonPlayers[lessonId] = new YT.Player(`lesson-video-${lessonId}`, {
+          events: {
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.ENDED) completeLesson(lessonId);
+            }
+          }
+        });
+      });
+    }
+
+    function completeLesson(lessonId) {
+      if (!appState || !currentUserEmail) return;
+      if (!appState.completedLessons.includes(lessonId)) {
+        appState.completedLessons.push(lessonId);
+        saveDB();
+      }
+      updateLessonCards();
+    }
+
+    function updateLessonCards() {
+      if (!appState) return;
+      [1, 2, 3].forEach((lessonId) => {
+        const completed = appState.completedLessons.includes(lessonId);
+        const status = document.getElementById(`lesson-status-${lessonId}`);
+        const button = document.getElementById(`lesson-button-${lessonId}`);
+        if (!status || !button) return;
+        if (completed) {
+          status.textContent = "Video finished — lesson completed and saved to your account.";
+          status.className = "mt-3 text-sm text-emerald-700";
+          button.disabled = true;
+          button.textContent = "✓ Completed";
+          button.className = "mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-default";
+        } else {
+          status.textContent = "Watch the video until the end to complete this lesson.";
+          status.className = "mt-3 text-sm text-amber-700";
+          button.disabled = true;
+          button.textContent = "Watch video to unlock completion";
+          button.className = "mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed";
+        }
+      });
+    }
+
+    // Called automatically when the YouTube IFrame API has loaded.
+    window.onYouTubeIframeAPIReady = function () {
+      youtubeApiReady = true;
+      initLessonPlayers();
+    };
+
+    // Financial Assistant (rule-based educational helper) Logic
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inputEl = document.getElementById("chat-input");
+      const userMsg = inputEl.value.trim();
+      if (!userMsg) return;
+
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML += `<div class="bg-white border border-slate-200 p-3 rounded-xl max-w-md ml-auto text-right">${userMsg}</div>`;
+      inputEl.value = "";
+
+      const totals = calculateTotals();
+      const saved = Number(appState.goal.saved) || 0;
+      const remaining = Math.max(0, appState.goal.target - saved);
+      let reply = `Your recorded contributions toward this goal are ₹${saved.toLocaleString("en-IN")}. ${appState.goal.title ? `The remaining target is ₹${remaining.toLocaleString("en-IN")} for ${appState.goal.title}.` : "Set a savings goal and record contributions to track it."} Your net income-minus-expenses balance is a separate estimate, not proof that cash has been set aside.`;
+      if (userMsg.toLowerCase().includes("sip") || userMsg.toLowerCase().includes("invest")) reply = "Money Mate provides educational investment information, not a personalized recommendation. First consider an emergency reserve and high-interest debt. Compare options by time horizon, liquidity, risk and tax. Use the Investment Guide calculator for hypothetical SIP illustrations; market returns are not guaranteed.";
+      else if (userMsg.toLowerCase().includes("loan") || userMsg.toLowerCase().includes("mudra")) reply = "PM Mudra Yojana eligibility, loan limits and terms depend on the lender and current scheme rules. Check official government or bank sources directly; Money Mate cannot confirm your eligibility or approve a loan.";
+
+      const userBubble = document.createElement("div"); userBubble.className = "bg-white border border-slate-200 p-3 rounded-xl max-w-md ml-auto text-right"; userBubble.textContent = userMsg;
+      const replyBubble = document.createElement("div"); replyBubble.className = "bg-purple-100 text-purple-900 p-3 rounded-xl max-w-md"; replyBubble.textContent = reply;
+      chatBox.append(userBubble, replyBubble); chatBox.scrollTop = chatBox.scrollHeight;
+    });
+
+    // Educational scam-pattern checker. It is heuristic, not an AI or a guarantee.
+    function analyzeScam() {
+      const raw = document.getElementById("scam-input").value.trim();
+      const text = raw.toLowerCase();
+      const resBox = document.getElementById("scam-result");
+      const checks = [
+        [/\b(otp|one.time password|upi pin|atm pin|cvv|password)\b/i, "Requests sensitive credentials or payment authorisation"],
+        [/\b(urgent|immediately|within 1 hour|account blocked|suspended)\b/i, "Creates urgency or threatens account restriction"],
+        [/\b(lottery|prize|won|cashback|refund|reward)\b/i, "Unexpected prize, reward or refund claim"],
+        [/\b(registration fee|processing fee|security deposit|pay first|unlock task)\b/i, "Requests an upfront fee or deposit"],
+        [/\b(guaranteed return|double your money|risk.free profit|daily profit)\b/i, "Promises unusually high or guaranteed investment returns"],
+        [/\b(remote access|screen share|anydesk|teamviewer)\b/i, "May request remote access to your device"],
+        [/\b(kyc|update pan|verify account)\b/i, "Requests identity or KYC action; verify independently"],
+        [/(https?:\/\/|www\.)[^\s]+/i, "Contains a web link; inspect the domain carefully and do not open unexpected links"],
+        [/\b(digital arrest|police case|customs case|arrest warrant|money laundering|fedex|courier parcel)\b/i, "Uses threats or authority / parcel impersonation to pressure you"],
+        [/\b(screen.?share|remote access|install this app|apk|anydesk|teamviewer)\b/i, "May ask you to install an app or give remote access"],
+        [/\b(personal account|send to my account|beneficiary|collect request|approve payment)\b/i, "May direct you to approve or transfer a payment"],
+        [/\b(withdraw|release funds|tax clearance|unlock withdrawal)\b/i, "May demand another payment before releasing supposed earnings"],
+        [/\b(too good to be true|limited seats|act now|last chance|keep this confidential)\b/i, "Uses pressure, secrecy or unrealistic claims"]
+      ];
+      const matched = checks.filter(([pattern]) => pattern.test(raw)).map(([,reason]) => reason);
+      resBox.classList.remove("hidden");
+      if (!raw) { resBox.className = "p-4 rounded-xl text-sm bg-amber-100 border border-amber-300 text-amber-900"; resBox.textContent = "Paste a message to review."; return; }
+      const level = matched.length >= 3 ? "Several warning signs" : matched.length ? "Potential warning signs" : "No patterns matched";
+      resBox.className = `p-4 rounded-xl text-sm border ${matched.length >= 3 ? "bg-rose-100 border-rose-300 text-rose-900" : matched.length ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-slate-100 border-slate-300 text-slate-800"}`;
+      const heading = document.createElement("strong"); heading.textContent = level; resBox.replaceChildren(heading);
+      const p = document.createElement("p"); p.className = "mt-2"; p.textContent = matched.length ? "Review these signals:" : "This simple checker did not find the patterns it knows about."; resBox.appendChild(p);
+      if (matched.length) { const ul = document.createElement("ul"); ul.className = "list-disc pl-5 mt-2 space-y-1"; matched.forEach(reason => { const li = document.createElement("li"); li.textContent = reason; ul.appendChild(li); }); resBox.appendChild(ul); }
+      const note = document.createElement("p"); note.className = "mt-3 font-semibold"; note.textContent = "Do not share OTPs, UPI PINs or passwords. Verify using the official app/website or a number you independently look up. A result here cannot prove a message is safe."; resBox.appendChild(note);
+    }
+
+    // Local investment-pitch warning checker. This is heuristic only; it does not verify registrations or transactions.
+    function analyzeInvestmentScam() {
+      const raw = document.getElementById("investment-scam-input").value.trim();
+      const box = document.getElementById("investment-scam-result");
+      box.classList.remove("hidden");
+      if (!raw) { box.className = "mt-3 p-4 rounded-xl text-sm bg-amber-100 border border-amber-300 text-amber-900"; box.textContent = "Paste an investment pitch to check it."; return; }
+      const checks = [
+        [/\b(guaranteed|assured|fixed)\s*(returns?|profits?|income)|\b(100%|zero risk|no risk|risk.?free)\b/i, "Claims guaranteed, fixed or risk-free investment returns"],
+        [/\b(double|triple)\s+(your\s+)?(money|investment)|\b(weekly|daily|monthly)\s+returns?\b|\b[0-9]{1,3}%\s*(per week|weekly|per month|monthly)\b/i, "Promises unusually high or rapid returns"],
+        [/\b(telegram|whatsapp|vip group|secret tips|insider tips|sure.?shot|operator call)\b/i, "Uses private groups, secret tips or supposed insider information"],
+        [/\b(transfer|send|deposit|pay)\b.{0,50}\b(personal account|personal upi|upi id|wallet|crypto wallet)\b|\b(collect request|scan this qr|approve payment)\b/i, "May route funds through a personal account, wallet or payment request"],
+        [/\b(guaranteed ipo allotment|pre.?ipo guaranteed|unlisted shares guaranteed|demat login|share your otp)\b/i, "Mentions questionable share access, guaranteed allotment or sensitive account access"],
+        [/\b(register now|limited slots|act now|last chance|today only|offer expires)\b/i, "Creates urgency to stop you from checking the offer"],
+        [/\b(withdrawal fee|release fee|tax to withdraw|unlock funds|pay more to withdraw|recovery agent)\b/i, "May demand extra money to release funds or recover a previous loss"],
+        [/\b(sebi registered|rbi approved|government approved|licensed)\b/i, "Uses a regulatory approval claim that should be independently verified"],
+        [/\b(no kyc|bypass kyc|share otp|upi pin|screen.?share|anydesk|teamviewer)\b/i, "Requests unsafe access, credentials or device control"]
+      ];
+      const matched = checks.filter(([pattern]) => pattern.test(raw)).map(([,reason]) => reason);
+      box.className = `mt-3 p-4 rounded-xl text-sm border ${matched.length >= 3 ? "bg-rose-100 border-rose-300 text-rose-900" : matched.length ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-slate-100 border-slate-300 text-slate-800"}`;
+      const heading = document.createElement("strong"); heading.textContent = matched.length >= 3 ? "High number of warning signs" : matched.length ? "Potential warning signs found" : "No known warning phrases matched"; box.replaceChildren(heading);
+      const intro = document.createElement("p"); intro.className = "mt-2"; intro.textContent = matched.length ? "Review these signals before taking any action:" : "This does not mean the offer is genuine. Fraudulent pitches may use different wording."; box.appendChild(intro);
+      if (matched.length) { const ul = document.createElement("ul"); ul.className = "list-disc pl-5 mt-2 space-y-1"; matched.forEach(item => { const li = document.createElement("li"); li.textContent = item; ul.appendChild(li); }); box.appendChild(ul); }
+      const advice = document.createElement("p"); advice.className = "mt-3 font-semibold"; advice.textContent = "Pause. Do not transfer money or share OTPs/PINs. Verify the adviser and intermediary directly on SEBI’s official website, read the official offer documents, and use independently sourced contact details."; box.appendChild(advice);
+    }
+
+    // Core Analytics & Rendering Engine
+    function calculateTotals() {
+      let income = 0, expense = 0;
+      const categoryMap = {};
+      appState.transactions.forEach(tx => {
+        if (tx.type === "income") {
+          income += tx.amount;
+        } else {
+          expense += tx.amount;
+          categoryMap[tx.category] = (categoryMap[tx.category] || 0) + tx.amount;
+        }
+      });
+      return { income, expense, balance: Math.max(0, income - expense), categoryMap };
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderAll() {
+      if (!appState) return;
+      const { income, expense, balance, categoryMap } = calculateTotals();
+      const hasGoal = Boolean(appState.goal.title && appState.goal.target > 0);
+      const goalSaved = Number(appState.goal.saved) || 0;
+      const pct = hasGoal ? Math.min(100, Math.round((goalSaved / appState.goal.target) * 100)) : 0;
+
+      // Header & Personalized Results Banner
+      document.getElementById("user-display-name").innerText = appState.user.name;
+      document.getElementById("stat-income").innerText = `₹${income.toLocaleString("en-IN")}`;
+      document.getElementById("stat-expense").innerText = `₹${expense.toLocaleString("en-IN")}`;
+      document.getElementById("stat-balance").innerText = `₹${balance.toLocaleString("en-IN")}`;
+
+      document.getElementById("personalized-headline").innerText = hasGoal
+        ? `You have achieved ${pct}% of your "${appState.goal.title}" goal!`
+        : "Welcome to Money Mate! Set a savings goal to track your progress.";
+      document.getElementById("personalized-subtext").innerText = hasGoal
+        ? `Spending Summary: ₹${expense.toLocaleString("en-IN")} spent • Goal contributions: ₹${goalSaved.toLocaleString("en-IN")} / ₹${appState.goal.target.toLocaleString("en-IN")} • Learning Support: ${appState.completedLessons.length}/3 modules completed`
+        : `Spending Summary: ₹${expense.toLocaleString("en-IN")} spent • Net income minus expenses: ₹${balance.toLocaleString("en-IN")} • Learning Support: ${appState.completedLessons.length}/3 modules completed`;
+
+      // Savings Planner
+      document.getElementById("goal-title").innerText = hasGoal ? appState.goal.title : "Your savings goal";
+      document.getElementById("goal-percent-badge").innerText = hasGoal ? `${pct}% Complete` : "Not set";
+      document.getElementById("goal-progress-bar").style.width = `${pct}%`;
+      document.getElementById("goal-saved-amt").innerText = `₹${goalSaved.toLocaleString("en-IN")}`;
+      const contributionTotal = document.getElementById("goal-contributions-total"); if (contributionTotal) contributionTotal.innerText = `₹${goalSaved.toLocaleString("en-IN")}`;
+      document.getElementById("goal-target-amt").innerText = hasGoal ? `₹${appState.goal.target.toLocaleString("en-IN")}` : "Not set";
+      document.getElementById("new-goal-title").value = appState.goal.title;
+      document.getElementById("new-goal-target").value = hasGoal ? appState.goal.target : "";
+      updateSavingsInvestmentPlan();
+
+      // Ledger List
+      const listEl = document.getElementById("tx-list");
+      listEl.innerHTML = appState.transactions.map(tx => `
+        <li class="py-2.5 flex justify-between items-center gap-3">
+          <div class="min-w-0">
+            <div class="font-medium text-slate-800 break-words">${escapeHTML(tx.desc)}</div>
+            <div class="text-xs text-slate-400">${escapeHTML(tx.category)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-bold ${tx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}">
+              ${tx.type === 'income' ? '+' : '-'}₹${Number(tx.amount).toLocaleString("en-IN")}
+            </span>
+            <button type="button" data-delete-tx="${String(tx.id)}" aria-label="Delete ${escapeHTML(tx.desc)}"
+              class="text-xs px-2 py-1 rounded-md border border-rose-200 text-rose-600 hover:bg-rose-50">Delete</button>
+          </div>
+        </li>
+      `).join("") || '<li class="py-6 text-center text-slate-400">No transactions yet. Add your first income or expense.</li>';
+
+      listEl.querySelectorAll("[data-delete-tx]").forEach(button => {
+        button.addEventListener("click", () => {
+          const transaction = appState.transactions.find(tx => String(tx.id) === button.dataset.deleteTx);
+          if (!transaction) return;
+          if (!window.confirm(`Delete this ${transaction.type} entry: "${transaction.desc}" for ₹${Number(transaction.amount).toLocaleString("en-IN")}?`)) return;
+          appState.transactions = appState.transactions.filter(tx => String(tx.id) !== button.dataset.deleteTx);
+          saveDB(); // Updates the ledger, totals, chart and saved account data.
+        });
+      });
+
+      // Chart.js Doughnut Chart
+      const ctx = document.getElementById("expenseChart").getContext("2d");
+      if (expenseChartInstance) expenseChartInstance.destroy();
+      expenseChartInstance = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: Object.keys(categoryMap),
+          datasets: [{
+            data: Object.values(categoryMap),
+            backgroundColor: ["#7c3aed", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+    }
+
+    // Do not load or display any user's dashboard before login.
+  </script>
+</body>
+</html>
